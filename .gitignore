@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Runtime data (scan images and SQLite database stay local)
+instance/
+uploads/
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# Model weights and exports (downloaded automatically on first run)
+models/*.pt
+models/*.onnx
+models/*.engine
+models/*.mlpackage
+*.cache
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node tooling (not required by the app, ignored if used for local QA)
+node_modules/
+
+# Local test artefacts
+test-results/
+playwright-report/

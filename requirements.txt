@@ -1,0 +1,12 @@
+# RoomSense runtime dependencies
+# Tested with Python 3.11 on Windows. Python 3.10–3.12 are recommended.
+Flask>=3.1,<4
+Werkzeug>=3.1,<4
+opencv-python>=4.10,<6
+numpy>=1.26,<3
+Pillow>=10.4,<14
+python-dotenv>=1.0,<2
+
+# The default YOLOv8n ONNX model runs through OpenCV DNN, so PyTorch is not
+# required. For the optional Ultralytics backend, install
+# requirements-ultralytics.txt instead.

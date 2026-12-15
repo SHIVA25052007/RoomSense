@@ -1,0 +1,5 @@
+# Optional: use an Ultralytics .pt YOLO model instead of the default ONNX
+# backend. This pulls in PyTorch and is much larger. Most users do not need it.
+# See models/README.md for the ROOMSENSE_YOLO_BACKEND setting.
+-r requirements.txt
+ultralytics>=8.3,<9

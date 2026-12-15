@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>RoomSense — AI room intelligence &amp; improvement assistant</title>
+  <meta name="description" content="RoomSense turns a phone photo of your room into an explainable room report with practical, prioritised suggestions for organisation, walking routes, study space and light.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="RoomSense">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5h3.4L8 6h8l1.6 2.5H21v11H3z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5 13.6 8 18 9.6 13.6 11.2 12 15.7l-1.6-4.5L6 9.6 10.4 8Z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7ZM5 3l.5 1.5L7 5l-1.5.5L5 7l-.5-1.5L3 5l1.5-.5Z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H13a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h.8"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6z"/><path d="m8.5 10 3.5-6 3.5 6"/><path d="M9 14v2M15 14v2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 10h18M10 10v11"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10.2 21h3.6"/><path d="M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3 4.5V9h4.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4"/><path d="m10 18-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3"/><path d="m6.5 7 1 14h9l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4Z"/><path d="M12 9v4.5M12 17.2v.2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c0 9-5 14-14 16 0-9 5-14 14-16Z"/><path d="M5 19c4-5 8-9 13-12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7.5 7.5 0 1 0-2.2 5.3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4.5 18 5-5 3.5 3 2.5-2 4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></symbol>
+    <symbol id="i-object" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V7"/><path d="M3 14h18v5"/><path d="M3 10h6a3 3 0 0 1 3 3v1"/><path d="M13 11h5a3 3 0 0 1 3 3v1M6 19v2M20 19v2"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M7 12V4h10v8"/><path d="M6 12h12v6H6z"/><path d="M8 18v3M16 18v3"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 12V8a2 2 0 0 1 4 0v4"/><path d="M16 12V8a2 2 0 0 1 4 0v4"/><path d="M4 12h16v6H4z"/><path d="M4 18v2M20 18v2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 8h18"/><path d="M5 8v12M19 8v12"/><path d="M5 8V5h14v3"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 18h19l-2-4H4.5z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/><path d="M7 4v1M11 4v1M15 4v1"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 24 24"><path d="M8 14h8l-1 7H9z"/><path d="M12 14V8"/><path d="M12 10c-3.5 0-5-2-5-5 3.5 0 5 2 5 5ZM12 8c3.5 0 5-2 5-5-3.5 0-5 2-5 5Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M7 8V6a5 5 0 0 1 10 0v2"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M9 12v1M15 12v1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 13.5h.01M9.5 13.5h.01M13 13.5h.01M16.5 13.5h.01M8 16h8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 3h4v3l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/><path d="M8.5 12h7"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18c0 5-4 9-9 9s-9-4-9-9Z"/><path d="M8 11c0-3 1.8-5 4-5s4 2 4 5"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 10h12M9 6v2M9 13v2"/></symbol>
+    <symbol id="i-appliance" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="12" cy="12" r="3.5"/><path d="M7 8h.01M7 16h.01"/></symbol>
+    <symbol id="i-sink" viewBox="0 0 24 24"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M12 12V6a2 2 0 0 1 4 0v1"/></symbol>
+    <symbol id="i-bathroom" viewBox="0 0 24 24"><path d="M5 3v10h14v-3"/><path d="M3 13h18"/><path d="M6 13v7M18 13v7"/><path d="M5 7h5"/></symbol>
+    <symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6c0 3-1 4-1 6 2 1.5 3 3.6 3 6a5 5 0 0 1-10 0c0-2.4 1-4.5 3-6 0-2-1-3-1-6Z"/></symbol>
+    <symbol id="i-toy" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><circle cx="16" cy="6" r="2.5"/><path d="M5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6z"/><circle cx="17.5" cy="17" r="3.5"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="4"/><path d="M12 7v4M10 14h.01M14 14h.01M12 17h.01"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2.5 2.5 0 0 1-5 0"/><path d="M12 3v1"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M20 6 8 16"/></symbol>
+    <symbol id="i-toothbrush" viewBox="0 0 24 24"><path d="M7 3h6v7H7z"/><path d="M10 10v9a2 2 0 0 0 4 0v-4"/><path d="M7 5h6M7 8h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/home" aria-label="RoomSense home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="9" fill="currentColor"/>
+            <path d="M10 21V11h12v10" stroke="#F6F2E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 16h12" stroke="#F6F2E8" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2.2" fill="#E8A66B"/>
+          </svg>
+        </span>
+        <span class="brand-name">RoomSense<span class="brand-dot">.</span></span>
+        <span class="brand-tag">beta</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/history" data-nav="history">History</a>
+        <a href="#/progress" data-nav="progress">Progress</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="privacy-pill" href="#/privacy">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <span>Private by design</span>
+        </a>
+        <a class="btn btn-small btn-primary topbar-scan" href="#/scan" aria-label="Scan a room">
+          <svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg>
+          <span>Scan room</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HOME -->
+    <section class="view view-home" data-view="home">
+      <div class="page-shell">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Smart Living · Room intelligence</p>
+            <h1>Make your room <em>work</em> better for you.</h1>
+            <p class="hero-lede">One photo, a clearer view of your space. RoomSense spots the furniture and everyday objects in view, flags possible clutter or walkway pinch points, and gives you a short plan you can actually act on.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#/scan">
+                Scan a room
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+              <button class="btn btn-ghost btn-lg" type="button" data-action="how-it-works">
+                How it works
+              </button>
+            </div>
+            <ul class="trust-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> 3–5 prioritised suggestions</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Photos stay on your server</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No smart-home hardware</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="Illustrative preview of a RoomSense scan">
+            <div class="hero-frame">
+              <img src="assets/hero-room.jpg" alt="A bright open-plan room with a dining table, red armchair, sofa and large windows" width="1200" height="800">
+              <span class="hero-illustration-tag">Illustrative preview</span>
+              <div class="scan-frame-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="demo-box demo-box-chair" aria-hidden="true"><span>Chair</span><small>88%</small></div>
+              <div class="demo-box demo-box-sofa" aria-hidden="true"><span>Sofa</span><small>87%</small></div>
+              <div class="hero-result-card">
+                <div class="hero-score">
+                  <span>78</span><small>/100</small>
+                </div>
+                <div class="hero-result-copy">
+                  <strong>RoomSense score</strong>
+                  <span>3 quick wins found</span>
+                </div>
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+              </div>
+              <div class="hero-scan-pill">
+                <span class="pulse-dot"></span>
+                Possible walkway item
+              </div>
+            </div>
+            <p class="hero-caption"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> A concept preview built with the working prototype.</p>
+          </div>
+        </div>
+
+        <section class="goal-section" aria-labelledby="goal-heading">
+          <div class="section-heading">
+            <p class="eyebrow">Start with what matters</p>
+            <h2 id="goal-heading">What would you like to improve?</h2>
+            <p>Your goal changes which suggestions rise to the top. You can still review everything.</p>
+          </div>
+          <div class="goal-grid" id="home-goals">
+            <div class="goal-card skeleton-card" aria-hidden="true"></div>
+            <div class="goal-card skeleton-card" aria-hidden="true"></div>
+            <div class="goal-card skeleton-card" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="how-section" id="how-it-works" aria-labelledby="how-heading">
+          <div class="section-heading align-left">
+            <p class="eyebrow">A calmer room in three steps</p>
+            <h2 id="how-heading">From doorway to done.</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-top"><span class="step-number">01</span><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></div>
+              <h3>Capture the room</h3>
+              <p>Stand at the doorway and take one wide photo. Choose a goal and confirm you have permission.</p>
+              <div class="step-visual step-visual-capture" aria-hidden="true">
+                <span class="mini-room"></span>
+                <span class="mini-focus"></span>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-top"><span class="step-number">02</span><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>
+              <h3>Read the room</h3>
+              <p>YOLO finds supported objects. Transparent rules look at placement, visual density and light.</p>
+              <div class="step-visual step-visual-detect" aria-hidden="true">
+                <span class="mini-chip">Chair</span>
+                <span class="mini-chip offset">Table</span>
+                <span class="mini-chip">Bag</span>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-top"><span class="step-number">03</span><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
+              <h3>Make one change</h3>
+              <p>Review, correct and complete suggestions. Your history keeps the small wins visible.</p>
+              <div class="step-visual step-visual-progress" aria-hidden="true">
+                <span class="mini-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+                <span class="mini-progress"><i></i></span>
+                <span class="mini-progress-label">2 of 4 done</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="recent-section" id="home-recent-section" aria-labelledby="recent-heading">
+          <div class="section-heading-inline">
+            <div>
+              <p class="eyebrow">Pick up where you left off</p>
+              <h2 id="recent-heading">Recent rooms</h2>
+            </div>
+            <a class="text-link" href="#/history">View all history <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <div id="home-recent" class="recent-grid" aria-live="polite">
+            <div class="scan-card skeleton-card" aria-hidden="true"></div>
+            <div class="scan-card skeleton-card" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="privacy-banner" aria-labelledby="privacy-banner-heading">
+          <div class="privacy-banner-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+          <div>
+            <h2 id="privacy-banner-heading">Your room is personal. Treat the photo that way.</h2>
+            <p>RoomSense asks before analysing a photo, strips location metadata when it saves the image, and never uses a cloud AI service for the core scan. You can delete any scan at any time.</p>
+          </div>
+          <a class="text-link" href="#/privacy">Read the privacy notes <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </section>
+      </div>
+    </section>
+
+    <!-- CAPTURE -->
+    <section class="view view-capture" data-view="scan" hidden>
+      <div class="page-shell narrow-shell">
+        <div class="page-intro">
+          <a class="back-link" href="#/home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Home</a>
+          <div class="step-indicator" aria-label="Scan steps">
+            <span class="active">1 · Capture</span><span>2 · Review</span><span>3 · Improve</span>
+          </div>
+          <h1>Scan a room.</h1>
+          <p class="page-lede">One wide photo is enough. Use the camera for a live view, or upload a photo you already have.</p>
+        </div>
+
+        <div class="capture-layout">
+          <div class="capture-main">
+            <section class="card capture-card" aria-label="Room photo">
+              <div class="camera-stage" id="camera-stage">
+                <div class="stage-idle" id="stage-idle">
+                  <div class="stage-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></div>
+                  <h2>Ready when you are</h2>
+                  <p>Stand at the doorway. Hold the phone at chest height and include as much of the floor, furniture and walls as possible.</p>
+                  <div class="stage-actions">
+                    <button class="btn btn-primary" type="button" id="open-camera">
+                      <svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg> Use camera
+                    </button>
+                    <button class="btn btn-secondary" type="button" id="choose-photo">
+                      <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Upload photo
+                    </button>
+                  </div>
+                  <p class="permission-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Camera permission is requested only when you tap “Use camera”.</p>
+                  <p class="phone-fallback" id="phone-fallback" hidden>
+                    Camera view unavailable? <button type="button" class="link-button" id="phone-camera-button">Open the phone camera instead</button>.
+                  </p>
+                </div>
+
+                <div class="camera-live" id="camera-live" hidden>
+                  <video id="camera-video" playsinline autoplay muted></video>
+                  <div class="camera-guide" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="camera-live-label"><span class="pulse-dot"></span> Camera on</div>
+                  <div class="camera-controls">
+                    <button class="btn btn-secondary" type="button" id="stop-camera">Cancel</button>
+                    <button class="btn btn-primary btn-capture" type="button" id="capture-photo" aria-label="Take photo">
+                      <span class="capture-ring" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="photo-preview-wrap" id="photo-preview-wrap" hidden>
+                  <img id="photo-preview" alt="Preview of the room photo you selected">
+                  <div class="preview-overlay">
+                    <span class="preview-ready"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Photo ready</span>
+                    <button class="btn btn-small btn-secondary" type="button" id="retake-photo">
+                      <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg> Retake
+                    </button>
+                  </div>
+                </div>
+
+                <div class="camera-error" id="camera-error" role="alert" hidden></div>
+              </div>
+            </section>
+
+            <section class="card scan-form" aria-labelledby="scan-form-heading">
+              <h2 id="scan-form-heading" class="sr-only">Scan details</h2>
+              <label class="field-label" for="room-name">Room name <span>optional</span></label>
+              <input class="text-input" type="text" id="room-name" name="room_name" maxlength="60" autocomplete="off" placeholder="e.g. Study corner, My bedroom">
+
+              <fieldset class="goal-fieldset">
+                <legend>What are you improving?</legend>
+                <div class="goal-options" id="goal-options"></div>
+              </fieldset>
+
+              <label class="consent-row">
+                <input type="checkbox" id="consent-checkbox">
+                <span class="check-ui" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                <span class="consent-copy">I have permission to photograph this space and understand that the photo will be analysed and stored on this RoomSense server. <a href="#/privacy">Privacy notes</a></span>
+              </label>
+
+              <div class="form-error" id="capture-error" role="alert" hidden></div>
+              <button class="btn btn-primary btn-lg btn-full" type="button" id="analyze-button" disabled>
+                Analyse this room
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+              </button>
+              <p class="form-note">The first scan may take longer while the YOLO vision model downloads and loads. Results are guidance to review, not a safety inspection.</p>
+            </section>
+          </div>
+
+          <aside class="capture-aside">
+            <div class="tip-card">
+              <div class="tip-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg></div>
+              <h3>A better photo, a better report</h3>
+              <ul class="tip-list">
+                <li><span>01</span> Turn the lights on and open curtains.</li>
+                <li><span>02</span> Include the floor line and the full width of the room.</li>
+                <li><span>03</span> Avoid close-ups of a single pile of things.</li>
+                <li><span>04</span> Take a second angle if a corner is hidden.</li>
+              </ul>
+            </div>
+            <div class="detector-status" id="detector-status">
+              <span class="status-dot"></span>
+              <div>
+                <strong>Vision model</strong>
+                <span id="detector-status-text">Checking availability…</span>
+              </div>
+            </div>
+            <div class="privacy-mini">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+              <p>No account, no cloud AI, no analytics. Your photo is processed by the Flask server you are using and can be deleted from history.</p>
+            </div>
+          </aside>
+        </div>
+        <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" hidden>
+        <input type="file" id="phone-camera-input" accept="image/*" capture="environment" hidden>
+      </div>
+    </section>
+
+    <!-- SCANNING -->
+    <section class="view view-scanning" data-view="scanning" hidden>
+      <div class="scanning-shell">
+        <div class="scanning-visual">
+          <img id="scanning-image" alt="" hidden>
+          <div class="scanning-placeholder" id="scanning-placeholder">
+            <svg class="icon" aria-hidden="true"><use href="#i-scan"></use></svg>
+          </div>
+          <div class="scanning-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="scanner-beam" aria-hidden="true"></div>
+          <div class="scanning-badge"><span class="pulse-dot"></span> Reading the room</div>
+        </div>
+        <div class="scanning-copy">
+          <p class="eyebrow">A closer look</p>
+          <h1>Looking for the details<span class="loading-dots" aria-hidden="true">…</span></h1>
+          <p class="page-lede" id="scanning-status" aria-live="polite">Preparing your photo and loading the vision model.</p>
+          <div class="indeterminate-bar" aria-hidden="true"><span></span></div>
+          <ol class="scanning-steps">
+            <li><span>01</span> Normalise the photo and strip metadata</li>
+            <li><span>02</span> Detect supported furniture and objects</li>
+            <li><span>03</span> Review placement, density and light</li>
+            <li><span>04</span> Turn findings into a short plan</li>
+          </ol>
+          <p class="scan-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> The first scan of a session can take a little longer while the model loads. Keep this page open.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="view view-results" data-view="results" hidden>
+      <div class="page-shell" id="results-root"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="view view-history" data-view="history" hidden>
+      <div class="page-shell">
+        <div class="page-intro history-intro">
+          <p class="eyebrow">A record of small wins</p>
+          <h1>Room history.</h1>
+          <p class="page-lede">Every scan, correction and completed action lives here. Compare rooms, return to a report, or delete photos you no longer need.</p>
+        </div>
+        <div class="history-toolbar">
+          <div class="filter-chips" id="history-filters" role="group" aria-label="Filter scans by goal"></div>
+          <span class="history-count" id="history-count"></span>
+        </div>
+        <div id="history-root" class="history-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="view view-progress" data-view="progress" hidden>
+      <div class="page-shell">
+        <div class="page-intro">
+          <p class="eyebrow">Progress over perfection</p>
+          <h1>Your room, getting easier to use.</h1>
+          <p class="page-lede">A scan is only useful if something changes. These numbers are based on the actions you have marked complete — not a comparison between rooms or people.</p>
+        </div>
+        <div id="progress-root" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="view view-privacy" data-view="privacy" hidden>
+      <div class="page-shell narrow-shell">
+        <div class="page-intro">
+          <p class="eyebrow">Privacy, plainly</p>
+          <h1>The room is yours. The data should be too.</h1>
+          <p class="page-lede">RoomSense is a competition prototype, not a commercial service. Here is exactly what happens to a photo, what is stored, and how to remove it.</p>
+        </div>
+        <div class="privacy-grid">
+          <article class="info-card">
+            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></div>
+            <h2>Where photos go</h2>
+            <p>Your photo is uploaded to the Flask server that serves this app and written to <code>instance/uploads/</code>. The default setup uses local OpenCV + YOLO processing and does not send the image to a cloud AI service.</p>
+            <p class="fine-print">If the site is hosted publicly, the operator controls that server. Ask them where the data lives.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></div>
+            <h2>What is stored</h2>
+            <p>A normalised JPEG, a small thumbnail, the detected objects, the room goal, your corrections and the status of each suggestion. Re-encoding strips EXIF metadata such as GPS location and camera details.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></div>
+            <h2>Your controls</h2>
+            <p>Consent is required before every scan. Delete an individual scan from its report, or erase every scan and photo from this page. Deletion removes the database rows and image files.</p>
+            <button class="btn btn-danger btn-small" type="button" id="delete-all-data">
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg> Delete all scans
+            </button>
+            <p class="fine-print" id="retention-note">No automatic retention is enabled by default.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+            <h2>What we do not claim</h2>
+            <p>A single photo cannot measure a room, see behind furniture, or confirm that a space is legally or structurally safe. Lighting readings are approximate. RoomSense flags visible conditions for you to review.</p>
+          </article>
+          <article class="info-card info-card-wide">
+            <div class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></div>
+            <h2>Camera permission &amp; hosting notes</h2>
+            <p>The browser asks for camera permission only when you tap “Use camera”; the upload option never asks. Browsers require HTTPS (or localhost) for live camera access, so use an HTTPS tunnel when testing on a phone over your network. This prototype has no accounts: if you deploy it publicly, add authentication and HTTPS before real use. Scan photos may contain private information — only upload spaces you have permission to photograph.</p>
+          </article>
+        </div>
+        <div class="privacy-footer-links">
+          <a class="text-link" href="#/home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back home</a>
+          <a class="text-link" href="https://github.com/SHIVA25052007/RoomSense" target="_blank" rel="noopener noreferrer">View the source <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="9" fill="currentColor"/>
+            <path d="M10 21V11h12v10" stroke="#F6F2E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 16h12" stroke="#F6F2E8" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2.2" fill="#E8A66B"/>
+          </svg>
+        </span>
+        <span>RoomSense</span>
+      </div>
+      <p>AI-powered room intelligence for everyday spaces. Built for the iQOO Builders Cup · Smart Living.</p>
+      <p class="footer-note">Guidance, not a safety inspection. <a href="#/privacy">Privacy</a> · <a href="https://github.com/SHIVA25052007/RoomSense" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="#/home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a>
+    <a href="#/history" data-nav="history"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>History</span></a>
+    <a class="bottom-scan" href="#/scan" data-nav="capture" aria-label="Scan a room">
+      <span class="bottom-scan-circle"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></span>
+      <span>Scan</span>
+    </a>
+    <a href="#/progress" data-nav="progress"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>Progress</span></a>
+    <a href="#/privacy" data-nav="privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>Privacy</span></a>
+  </nav>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <div class="dialog-icon" id="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></div>
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-message">This action cannot be undone.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary" value="cancel">Cancel</button>
+        <button class="btn btn-primary" id="confirm-submit" value="confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-banner">RoomSense needs JavaScript enabled for camera capture, scanning and history.</div>
+  </noscript>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
